@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Luxury Villa VR - Final Exterior Build</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+
+    <script>
+      AFRAME.registerComponent('luxury-finish', {
+        init: function () {
+          this.el.addEventListener('model-loaded', () => {
+            const obj = this.el.getObject3D('mesh');
+            obj.traverse(node => {
+              if (node.isMesh) {
+                node.material.metalness = 0.1;
+                node.material.roughness = 0.8;
+                if (node.material.map) node.material.map.anisotropy = 16;
+              }
+            });
+          });
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <a-scene renderer="colorManagement: true; exposure: 1.0; toneMapping: ACESFilmic;">
+
+      
+      <a-assets>
+        <a-asset-item id="villa-model" src="assets/villa2.glb"></a-asset-item>
+        <img id="water-tex" src="assets/water.jpg">
+        <img id="grass-tex" src="assets/grass.jpg">
+        <img id="tree-tex" src="assets/tree.png">
+        <img id="moon-tex" src="assets/moon.jpg">
+        <img id="stars-tex" src="assets/stars.jpg">
+        <a-asset-item id="ball-model" src="assets/swimming.glb"></a-asset-item>
+        <a-asset-item id="dog-model" src="assets/dog.glb"></a-asset-item>
+        <a-asset-item id="cat-model" src="assets/cat.glb"></a-asset-item>
+        <a-asset-item id="chair-model" src="assets/chair.glb"></a-asset-item>
+        <a-asset-item id="big-tree-model" src="assets/Big Tree.glb"></a-asset-item>
+        <a-asset-item id="car-model" src="assets/1940_ford_v8.glb"></a-asset-item>
+        <a-asset-item id="pavement-model" src="assets/hq_free_long_sidewalk_3.glb"></a-asset-item>
+        <a-asset-item id="tree-model" src="assets/low_poly_trees_free.glb"></a-asset-item>
+  
+  
+  
+      </a-assets>
+
+      <a-sky color="#050b1a"></a-sky>
+
+      <a-sphere id="star-sky" radius="450" src="#stars-tex" material="side: back; shader: flat; transparent: true; opacity: 0.5" animation="property: rotation; to: 0 360 0; dur: 800000; loop: true; easing: linear"></a-sphere>
+
+      <a-sphere id="moon" position="-21.121 155.065 -268.93" radius="12" src="#moon-tex" material="shader: flat; emissive: #ffffff; emissiveIntensity: 0.2"></a-sphere>
+
+      <a-entity light="type: ambient; intensity: 0.4; color: #a3b8ff"></a-entity>
+      <a-entity light="type: directional; intensity: 0.8; castShadow: true; color: #ffffff" position="0 100 -8"></a-entity>
+
+      <a-plane id="ground" src="#grass-tex" rotation="-90 0 0" width="300" height="300" repeat="100 100" shadow="receive: true"></a-plane>
+
+      <a-entity gltf-model="#villa-model" position="36.832 0.05 -45.352" scale="7 8 7" luxury-finish shadow="cast: true; receive: true"></a-entity>
+
+      <a-entity
+                id="car"
+                gltf-model="#car-model"
+                position="-23.983 0.05 81.695"
+                rotation="0 45 0"
+                scale="5 5 5"
+                ">
+      </a-entity>
+      <a-entity
+                id="tree"
+                gltf-model="#tree-model"
+                position="-59.216 0.05 98.440"
+                rotation="0 90 0"
+                scale="15 15 15"
+                ">
+      </a-entity>
+      <a-entity
+                id="tree"
+                gltf-model="#tree-model"
+                position="59.216 0.05 98.440"
+                rotation="0 90 0"
+                scale="15 15 15"
+                ">
+      </a-entity>
+
+      <a-entity id="walkway">
+        <a-entity 
+          gltf-model="#pavement-model" 
+          position="50.997 0.264 92.959" 
+          scale="18.252 1.007 16.613" 
+          rotation="0 0 0"
+          luxury-finish>
+        </a-entity>
+      
+        <a-entity 
+          gltf-model="#pavement-model" 
+          position="-64.89 0.121 -87.302" 
+          scale="15.680 1.644 23.530" 
+          rotation="0 0 0"
+          luxury-finish>
+        </a-entity>
+      </a-entity>
+
+      <a-entity id="couch-cat" gltf-model="#cat-model" position="3.734 0.790 -19.443" scale="5 5 5" rotation="0 90 0" animation="property: scale; from: 3 3 3; to: 3.05 3.1 3.05; dur: 4000; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
+
+      <a-entity id="villa-pet" gltf-model="#dog-model" position="1.243 0.039 14.893" scale="5 5 5" rotation="0 -30 0" animation="property: rotation; from: 0 -25 0; to: 0 -15 0; dur: 16000; dir: alternate; loop: true; easing: easeInOutSine"></a-entity>
+
+      <a-entity id="pool-wrapper" position="-27.638 0.883 38.562">
+          <a-entity id="pool-chair-1" gltf-model="#chair-model" position="4.237 0.915 -26.267" scale="10 10 10" rotation="0 100 0" shadow="cast: true"></a-entity>
+          <a-entity id="pool-chair-2" gltf-model="#chair-model" position="17.121 -0.051 -28.172" scale="10 10 10" rotation="0 100 0" shadow="cast: true"></a-entity>
+
+          <a-plane id="water-horizontal" scale="1.786 1.686 1.019" src="#water-tex" width="55" height="16" rotation="-90 0 0" position="19.587 0.661 -3.641" material="opacity: 0.8; transparent: true; metalness: 0.8; roughness: 0.2; offset: 0.925 0.925" animation="property: material.offset; to: 1 1; dur: 15000; loop: true; easing: linear"></a-plane>
+          <a-plane id="water-vertical" scale="1.89804 2.1751 1.05424" src="#water-tex" width="12" height="20" rotation="-90 0 0" position="-15.91684 0.31642 -27.07501" material="opacity: 0.8; transparent: true; metalness: 0.8; roughness: 0.2; offset: 0.976 0.976" animation="property: material.offset; to: 1 1; dur: 15000; loop: true; easing: linear"></a-plane>
+
+       >
+
+          <a-entity gltf-model="#ball-model" position="12.815 1.640 -0.700" scale="3 3 3" animation="property: position; to: 7 0.35 -1; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad" animation__rotation="property: rotation; to: 0 360 0; dur: 10000; loop: true; easing: linear"></a-entity>
+
+          <a-entity id="pool-ladder" position="5 0 -4">
+            <a-torus arc="180" radius="0.5" radius-tubular="0.05" rotation="0 90 0" position="2.280 0.650 -10.680" scale="4 4 4" color="#bdc3c7"></a-torus>
+            <a-cylinder height="1.5" radius="0.05" position="0 -0.25 0.5" color="#bdc3c7"></a-cylinder>
+            <a-torus arc="180" radius="0.5" radius-tubular="0.05" rotation="0 90 0" position="-2.903 0.5 -11.522" scale="4 4 4" color="#bdc3c7"></a-torus>
+            <a-cylinder height="1.5" radius="0.05" position="0 -0.25 1.5" color="#bdc3c7"></a-cylinder>
+            <a-cylinder height="1" radius="0.03" rotation="90 0 0" position="0 -0.2 1" color="#ecf0f1"></a-cylinder>
+            <a-cylinder height="1" radius="0.03" rotation="90 0 0" position="0 -0.6 1" color="#ecf0f1"></a-cylinder>
+          </a-entity>
+
+          <a-entity light="type: point; intensity: 3; distance: 20; color: #00ffff" position="0 -0.5 0"></a-entity>
+      </a-entity>
+
+
+      <a-light type="point" intensity="15" distance="24" position="-46.823 6.467 -16.146" color="#f0f0f0"></a-light>
+
+      
+
+      <a-light type="point" intensity="5.0" distance="20" position="-1.364 7.172 11.915" color="#ff9d00"></a-light>
+
+
+      <a-entity position="-26.219 31.394 21.277">
+        <a-sphere radius="0.1" material="shader: flat; color: #ffffff; emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+        
+        <a-light type="point" 
+                 intensity="15" 
+                 distance="30" 
+                 decay="2" 
+                 color="#fff4d1" 
+                 castShadow="true">
+        </a-light>
+      </a-entity>
+
+      <a-entity position="26.219 31.394 21.277"></a-entity>
+        <a-sphere radius="0.1" material="shader: flat; color: #ffffff; emissive: #ffffff; emissiveIntensity: 2"></a-sphere>
+        
+        <a-light type="point" 
+                 intensity="15" 
+                 distance="30" 
+                 decay="2" 
+                 color="#fff4d1" 
+                 castShadow="true">
+        </a-light>
+
+
+      <a-entity id="interior-lights">
+  
+        <a-light type="point" 
+                 intensity="2.5" 
+                 distance="25" 
+                 decay="2"
+                 position="0 4 -8" 
+                 color="#fff4d1">
+        </a-light>
+      
+        <a-light type="point" 
+                 intensity="2.0" 
+                 distance="20" 
+                 position="-8 4 -10" 
+                 color="#ffffff">
+        </a-light>
+      
+        <a-light type="point" 
+                 intensity="2.2" 
+                 distance="20" 
+                 position="4 12 -12" 
+                 color="#ffcc00">
+        </a-light>
+      
+        <a-entity light="type: spot; intensity: 1.5; angle: 45; penumbra: 0.5; distance: 15" 
+                  position="-12.218 20.472 4.900" 
+                  rotation="-90 0 0">
+        </a-entity>
+      
+      </a-entity>
+
+      <a-entity id="rig" 
+              position="6 20.706 120" 
+              rotation="-30 0 0"
+              animation="property: position; to: 6 8.706 120; dur: 6000; easing: easeInOutQuad; delay: 1000"
+              animation__rotation="property: rotation; to: 0 0 0; dur: 6000; easing: easeInOutQuad; delay: 1000">
+            <a-camera look-controls wasd-controls="acceleration: 65">
+            <a-cursor color="white"></a-cursor>
+            </a-camera>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
